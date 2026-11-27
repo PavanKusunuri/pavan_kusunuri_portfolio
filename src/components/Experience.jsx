@@ -1,116 +1,129 @@
-﻿import { motion } from "framer-motion";
-import {
-  VerticalTimeline,
-  VerticalTimelineElement,
-} from "react-vertical-timeline-component";
+﻿import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 
-import "react-vertical-timeline-component/style.min.css";
+import { chapters } from "../constants";
+import { EASE, Eyebrow, Reveal, scrollToId, Spot, Title } from "./ui";
+import { PlusIcon } from "./icons";
 
-import { experiences } from "../constants";
-import { SectionWrapper } from "../hoc";
-import { styles } from "../styles";
-import { textVariant } from "../utils/motion";
+const VISIBLE_POINTS = 3;
 
-const ExperienceCard = ({ experience }) => {
+const Role = ({ role, primary }) => {
+  const [open, setOpen] = useState(false);
+  const head = role.points.slice(0, VISIBLE_POINTS);
+  const rest = role.points.slice(VISIBLE_POINTS);
+  const listId = `more-${role.company.replace(/\W+/g, "-").toLowerCase()}`;
+
   return (
-    <VerticalTimelineElement
-      contentStyle={{
-        background: "rgba(20,20,30,0.85)",
-        backdropFilter: "blur(12px)",
-        WebkitBackdropFilter: "blur(12px)",
-        border: "1px solid rgba(255,255,255,0.08)",
-        borderRadius: "16px",
-        boxShadow: "0 8px 32px rgba(0,0,0,0.6)",
-        color: "#fff",
-        padding: "20px clamp(16px, 4vw, 28px)",
-      }}
-      contentArrowStyle={{
-        borderRight: "7px solid rgba(16,185,129,0.35)",
-      }}
-      date={
-        <div className="text-emerald-300 font-medium text-[13px]">
-          {experience.date}
+    <article className={primary ? "role" : "role role-earlier"}>
+      <header className="role-head">
+        <span className="role-logo" style={{ background: role.logoBg }}>
+          <img src={role.logo} alt="" loading="lazy" />
+        </span>
+        <div>
+          <h3>{role.company}</h3>
+          <p>{role.title}</p>
         </div>
-      }
-      iconStyle={{
-        background: experience.iconBg || "#0B1220",
-        boxShadow: "0 0 0 3px rgba(16,185,129,0.3)",
-        width: 56,
-        height: 56,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        overflow: "hidden",
-        padding: 0,
-      }}
-      icon={
-        <img
-          src={experience.icon}
-          alt={experience.company_name}
-          className="w-[56px] h-[56px] object-cover"
-          loading="lazy"
-        />
-      }
-    >
-      <h3 className="text-white text-[18px] font-semibold">
-        {experience.title}
-      </h3>
-      <p className="text-emerald-400 text-[14px] font-medium mt-1 !mb-0">
-        {experience.company_name}
-      </p>
-      <p className="text-white/40 text-[12px] mt-1">{experience.highlights}</p>
+      </header>
 
-      <ul className="mt-4 pl-0 space-y-2 list-none">
-        {experience.points.map((point, index) => (
-          <li
-            key={index}
-            className="text-white/70 text-[13px] leading-relaxed pl-4 relative before:content-['▹'] before:absolute before:left-0 before:text-emerald-400"
-          >
-            {point}
-          </li>
-        ))}
+      <p className="mono-label">{role.date} <span className="faint">· {role.place}</span></p>
+      <p className="role-summary">{role.summary}</p>
+
+      <ul className="points">
+        {head.map((point) => <li key={point}>{point}</li>)}
       </ul>
 
-      <div className="mt-4 flex flex-wrap gap-1.5 max-w-full">
-        {experience.techStack.map((tech) => (
-          <span
-            key={tech}
-            className="text-[11px] px-2.5 py-0.5 rounded-full whitespace-nowrap max-w-full overflow-hidden text-ellipsis"
-            style={{
-              background: "rgba(16,185,129,0.1)",
-              border: "1px solid rgba(16,185,129,0.25)",
-              color: "#6ee7b7",
-            }}
+      {rest.length > 0 && (
+        <>
+          <AnimatePresence initial={false}>
+            {open && (
+              <motion.ul
+                id={listId}
+                className="points"
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.45, ease: EASE }}
+              >
+                {rest.map((point) => <li key={point}>{point}</li>)}
+              </motion.ul>
+            )}
+          </AnimatePresence>
+          <button
+            type="button"
+            className="more"
+            aria-expanded={open}
+            aria-controls={listId}
+            onClick={() => setOpen((o) => !o)}
           >
-            {tech}
-          </span>
-        ))}
-      </div>
-    </VerticalTimelineElement>
+            <PlusIcon size={14} />
+            {open ? "Show less" : `${rest.length} more`}
+          </button>
+        </>
+      )}
+
+      <ul className="tag-row" aria-label="Technologies used">
+        {role.techStack.map((t) => <li key={t} className="tag">{t}</li>)}
+      </ul>
+    </article>
   );
+};
+
+const useScene = () => {
+  const [scene, setScene] = useState(() => document.documentElement.dataset.scene);
+  useEffect(() => {
+    const onChange = (e) => setScene(e.detail);
+    window.addEventListener("scenechange", onChange);
+    return () => window.removeEventListener("scenechange", onChange);
+  }, []);
+  return scene;
 };
 
 const Experience = () => {
-  return (
-    <>
-      <motion.div variants={textVariant()}>
-        <p className={`${styles.sectionSubText} text-center`}>
-          Professional Journey
-        </p>
-        <h2 className={`${styles.sectionHeadText} text-center`}>
-          Experience that compounds.
-        </h2>
-      </motion.div>
+  const scene = useScene();
 
-      <div className="mt-16">
-        <VerticalTimeline lineColor="rgba(16,185,129,0.25)">
-          {experiences.map((exp, index) => (
-            <ExperienceCard key={`${exp.company_name}-${index}`} experience={exp} />
-          ))}
-        </VerticalTimeline>
+  return (
+    <section id="experience" className="experience">
+      <div className="shell experience-intro">
+        <Eyebrow index="02">Experience</Eyebrow>
+        <Title text="Three industries. One habit: ship it." accent={["ship", "it."]} className="display" />
       </div>
-    </>
+
+      <div
+        className={`chapter-switch-track ${chapters.some((c) => c.id === scene) ? "" : "is-hidden"}`}
+      >
+        <div className="chapter-switch" role="group" aria-label="Jump to industry">
+          {chapters.map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              aria-pressed={scene === c.id}
+              onClick={() => scrollToId(c.id)}
+            >
+              {c.industry}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {chapters.map((chapter, i) => (
+        <div key={chapter.id} id={chapter.id} className="chapter">
+          <div className="shell">
+            <Reveal y={60}>
+              <Spot className="chapter-card">
+                <p className="chapter-label">
+                  <span>{String(i + 1).padStart(2, "0")}</span>
+                  {chapter.industry}
+                </p>
+                {chapter.roles.map((role, r) => (
+                  <Role key={role.company} role={role} primary={r === 0} />
+                ))}
+              </Spot>
+            </Reveal>
+          </div>
+        </div>
+      ))}
+    </section>
   );
 };
 
-export default SectionWrapper(Experience, "work");
+export default Experience;

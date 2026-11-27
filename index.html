@@ -1,9 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#07070a" />
+
+    <!-- Apply saved or system preferences before first paint to avoid a flash -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        function pick(key, query, yes, no) {
+          var saved;
+          try { saved = localStorage.getItem(key); } catch (e) {}
+          if (saved === yes || saved === no) return saved;
+          return matchMedia(query).matches ? yes : no;
+        }
+        root.dataset.theme = pick("theme", "(prefers-color-scheme: light)", "light", "dark");
+        root.dataset.motion = pick("motion", "(prefers-reduced-motion: reduce)", "reduce", "full");
+      })();
+    </script>
 
     <!-- Primary SEO -->
     <title>Pavan Kusunuri — Senior Software Engineer | Full-Stack Developer</title>
@@ -29,12 +45,12 @@
     <meta name="twitter:description" content="7+ years of enterprise & SaaS engineering. React · Node.js · Python · AWS." />
     <meta name="twitter:image" content="https://master--pavankusunuriportfolio.netlify.app/og-image.jpg" />
 
-    <!-- Preconnect to font origins -->
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap"
     />
 
     <!-- Preconnect to icon CDN -->
@@ -42,6 +58,12 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p style="padding: 24px; font-family: sans-serif; color: #f4f1ea">
+        Pavan Kusunuri — Senior Software Engineer.
+        <a style="color: #ff7a45" href="/Pavan_Kusunuri_Resume.pdf">Download the résumé (PDF)</a>.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

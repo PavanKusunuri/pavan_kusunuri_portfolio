@@ -1,65 +1,78 @@
-import React, { Suspense, lazy } from "react";
-import { BrowserRouter } from "react-router-dom";
+import { useCallback, useEffect, useState } from "react";
 
-import { Navbar, Hero } from "./components";
+import { PrefsProvider } from "./context/prefs";
+import About from "./components/About";
+import CommandPalette from "./components/CommandPalette";
+import Contact from "./components/Contact";
+import Cursor from "./components/Cursor";
+import Experience from "./components/Experience";
 import Footer from "./components/Footer";
-import ParallaxBackdrop from "./components/ParallaxBackdrop";
+import Hero from "./components/Hero";
+import Marquee from "./components/Marquee";
+import Nav from "./components/Nav";
+import ParticleField from "./components/ParticleField";
+import RecruiterBrief from "./components/RecruiterBrief";
+import Stack from "./components/Stack";
+import Testimonials from "./components/Testimonials";
+import Work from "./components/Work";
 
-const Stats = lazy(() => import("./components/Stats"));
-const About = lazy(() => import("./components/About"));
-const Experience = lazy(() => import("./components/Experience"));
-const Tech = lazy(() => import("./components/Tech"));
-const Works = lazy(() => import("./components/Works"));
-const Testimonials = lazy(() => import("./components/Testimonials"));
-const Contact = lazy(() => import("./components/Contact"));
-const StarsCanvas = lazy(() => import("./components/canvas/Stars"));
+const Page = () => {
+  const [overlay, setOverlay] = useState(null);
+  const close = useCallback(() => setOverlay(null), []);
+  const openPalette = useCallback(() => setOverlay("palette"), []);
+  const openBrief = useCallback(() => setOverlay("brief"), []);
 
-const App = () => {
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setOverlay((o) => (o === "palette" ? null : "palette"));
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  /* Content renders after the browser has already looked for the URL hash */
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    /* Web fonts change section heights, so position after they have loaded */
+    document.fonts.ready.then(() =>
+      document.getElementById(id)?.scrollIntoView({ behavior: "instant" }),
+    );
+  }, []);
+
+  /* Closing one dialog must not clear another that has just been opened */
+  const closePalette = useCallback(() => setOverlay((o) => (o === "palette" ? null : o)), []);
+
   return (
-    <BrowserRouter>
-      <div className="relative z-0 bg-primary">
-        <ParallaxBackdrop />
-        <div className="relative z-[1] bg-hero-pattern bg-cover bg-no-repeat bg-center">
-          <Navbar />
-          <Hero />
-        </div>
-
-        <div className="relative z-[1]">
-          <Suspense fallback={null}>
-            <Stats />
-          </Suspense>
-          <Suspense fallback={null}>
-            <About />
-          </Suspense>
-          <Suspense fallback={null}>
-            <Experience />
-          </Suspense>
-          <Suspense fallback={null}>
-            <Tech />
-          </Suspense>
-          <Suspense fallback={null}>
-            <Works />
-          </Suspense>
-          <Suspense fallback={null}>
-            <Testimonials />
-          </Suspense>
-        </div>
-
-        <div className="relative z-[1]">
-          <Suspense fallback={null}>
-            <Contact />
-          </Suspense>
-          <Suspense fallback={null}>
-            <StarsCanvas />
-          </Suspense>
-        </div>
-
-        <div className="relative z-[1]">
-          <Footer />
-        </div>
-      </div>
-    </BrowserRouter>
+    <>
+      <a href="#main" className="skip-link">Skip to content</a>
+      <ParticleField />
+      <Nav onOpenPalette={openPalette} />
+      <main id="main" tabIndex={-1}>
+        <Hero onOpenBrief={openBrief} />
+        <About />
+        <Experience />
+        <Work />
+        <Marquee />
+        <Stack />
+        <Testimonials />
+        <Contact />
+      </main>
+      <Footer />
+      <CommandPalette open={overlay === "palette"} onClose={closePalette} onOpenBrief={openBrief} />
+      <RecruiterBrief open={overlay === "brief"} onClose={close} />
+      <Cursor />
+    </>
   );
 };
+
+const App = () => (
+  <PrefsProvider>
+    <Page />
+  </PrefsProvider>
+);
 
 export default App;

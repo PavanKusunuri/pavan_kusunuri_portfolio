@@ -1,246 +1,192 @@
-import React, { useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import emailjs from "@emailjs/browser";
 
-import { styles } from "../styles";
-import { SectionWrapper } from "../hoc";
-import { EMAIL, GITHUB, LINKEDIN } from "../constants";
-import { fadeIn } from "../utils/motion";
-import { downloadResume } from "../utils/resumeDownload";
+import { AVAILABILITY, EMAIL, GITHUB, LINKEDIN, NAME } from "../constants";
+import { EASE, Eyebrow, Magnetic, Reveal, Spot, Title, useCopy } from "./ui";
+import { ArrowIcon, CheckIcon, CopyIcon, GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
 
-const Contact = () => {
-  const formRef = useRef();
+const EMPTY = { name: "", email: "", message: "" };
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+const validate = ({ name, email, message }) => ({
+  name: name.trim() ? "" : "Please add your name.",
+  email: EMAIL_PATTERN.test(email.trim()) ? "" : "Enter an email like name@company.com.",
+  message: message.trim().length > 10 ? "" : "A little more detail, please (over 10 characters).",
+});
 
-  const [loading, setLoading] = useState(false);
-  const [sent, setSent] = useState(false);
+const emailConfig = {
+  service: import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
+  template: import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
+  key: import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY,
+};
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
-  };
+const mailto = ({ name, email, message }) =>
+  `mailto:${EMAIL}?subject=${encodeURIComponent(`Opportunity from ${name}`)}&body=${encodeURIComponent(
+    `${message}\n\n${name}\n${email}`,
+  )}`;
 
-  /* Form validation */
-  const isFormValid = () => {
-    const { name, email, message } = form;
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return (
-      name.trim().length > 0 &&
-      emailRegex.test(email) &&
-      message.trim().length > 10
-    );
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    if (!isFormValid()) {
-      alert(
-        "Please fill all fields correctly. Message needs at least 10 characters.",
-      );
-      return;
-    }
-
-    setLoading(true);
-
-    emailjs
-      .send(
-        import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
-        {
-          from_name: form.name,
-          to_name: "Pavan Kusunuri",
-          from_email: form.email,
-          to_email: EMAIL,
-          message: form.message,
-        },
-        import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY,
-      )
-      .then(() => {
-        setLoading(false);
-        setSent(true);
-        setForm({ name: "", email: "", message: "" });
-      })
-      .catch((err) => {
-        setLoading(false);
-        console.error(err);
-        alert("Something went wrong. Please try again.");
-      });
-  };
-
+const Field = ({ label, name, error, multiline, ...props }) => {
+  const Tag = multiline ? "textarea" : "input";
+  const errorId = `${name}-error`;
   return (
-    <div className="w-full flex justify-center">
-      <motion.div
-        variants={fadeIn("up", "tween", 0.12, 0.75)}
-        className="w-full max-w-2xl rounded-2xl p-6 sm:p-8 lg:p-10"
-        style={{
-          background: "rgba(255,255,255,0.04)",
-          border: "1px solid rgba(255,255,255,0.07)",
-          backdropFilter: "blur(16px)",
-        }}
-      >
-        {/* 🔥 HEADER (REWRITTEN FOR IMPACT) */}
-        <p className={styles.sectionSubText}>Open to Opportunities</p>
-
-        <h3 className={`${styles.sectionHeadText} mt-1`}>
-          Let&apos;s talk.
-        </h3>
-
-        <p className="text-white/50 text-[14px] mt-3 max-w-lg leading-relaxed">
-          Open to{" "}
-          <span className="text-white font-medium">
-            Senior Full-Stack Engineer
-          </span>{" "}
-          roles — scalable systems, performance work, and production delivery.
-        </p>
-
-        <div
-          className="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full"
-          style={{
-            background: "rgba(16,185,129,0.08)",
-            border: "1px solid rgba(16,185,129,0.2)",
-          }}
-        >
-          <span className="w-2 h-2 rounded-full bg-[#10b981] animate-pulse" />
-          <span className="text-[#10b981] text-[12px] font-medium">
-            Open to full-time · Immediate joiner
-          </span>
-        </div>
-
-        <a
-          href={`mailto:${EMAIL}`}
-          className="mt-4 inline-block text-[13px] text-white/55 hover:text-[#10b981] transition-colors"
-        >
-          {EMAIL}
-        </a>
-
-        <div className="flex items-center gap-3 mt-3 mb-6">
-          <a
-            href={LINKEDIN}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-white/50 hover:text-white text-[13px]"
-          >
-            LinkedIn
-          </a>
-          <span className="text-white/10">|</span>
-          <a
-            href={GITHUB}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-white/50 hover:text-white text-[13px]"
-          >
-            GitHub
-          </a>
-        </div>
-
-        {/* 🔥 SUCCESS STATE */}
-        {sent ? (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mt-10 text-center"
-          >
-            <div className="w-14 h-14 rounded-full mx-auto mb-4 flex items-center justify-center bg-[#10b981]/10 border border-[#10b981]/30">
-              ✓
-            </div>
-
-            <h4 className="text-white text-[20px] font-semibold mb-2">
-              Message Sent Successfully
-            </h4>
-
-            <p className="text-white/50 text-[14px]">
-              Thanks for reaching out. I usually respond within 24 hours.
-            </p>
-
-            <button
-              onClick={() => setSent(false)}
-              className="mt-6 apple-btn glass px-6 py-2"
-            >
-              Send Another Message
-            </button>
-          </motion.div>
-        ) : (
-          /* 🔥 FORM */
-          <form
-            ref={formRef}
-            onSubmit={handleSubmit}
-            className="mt-10 flex flex-col gap-6"
-          >
-            <label className="flex flex-col gap-2">
-              <span className="text-white/60 text-[12px] uppercase">Name</span>
-              <input
-                type="text"
-                name="name"
-                value={form.name}
-                onChange={handleChange}
-                required
-                placeholder="Your name"
-                className="apple-input"
-              />
-            </label>
-
-            <label className="flex flex-col gap-2">
-              <span className="text-white/60 text-[12px] uppercase">Email</span>
-              <input
-                type="email"
-                name="email"
-                value={form.email}
-                onChange={handleChange}
-                required
-                placeholder="your@email.com"
-                className="apple-input"
-              />
-            </label>
-
-            <label className="flex flex-col gap-2">
-              <span className="text-white/60 text-[12px] uppercase">
-                Message
-              </span>
-              <textarea
-                rows={5}
-                name="message"
-                value={form.message}
-                onChange={handleChange}
-                required
-                placeholder="Tell me about the role or opportunity..."
-                className="apple-input resize-none"
-              />
-            </label>
-
-            {/* 🔥 CTA */}
-            <div className="flex flex-wrap gap-3 pt-2">
-              <button
-                type="submit"
-                disabled={loading || !isFormValid()}
-                className="apple-btn apple-btn-primary px-8 py-3 text-[15px] disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {loading ? "Sending..." : "Start a Conversation"}
-              </button>
-
-              <button
-                type="button"
-                onClick={downloadResume}
-                className="apple-btn glass px-6 py-3 text-[14px]"
-              >
-                Download Resume
-              </button>
-            </div>
-
-            {/* 🔥 TRUST SIGNAL */}
-            <p className="text-white/30 text-[11px] mt-3">
-              Experience in enterprise systems (Oracle Cerner, ValueLabs)
-            </p>
-          </form>
-        )}
-      </motion.div>
+    <div className={`field ${error ? "has-error" : ""}`}>
+      <Tag
+        id={`contact-${name}`}
+        name={name}
+        placeholder=" "
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? errorId : undefined}
+        {...props}
+      />
+      <label htmlFor={`contact-${name}`}>{label}</label>
+      {error && <p id={errorId} className="field-error">{error}</p>}
     </div>
   );
 };
 
-export default SectionWrapper(Contact, "contact");
+const Contact = () => {
+  const formRef = useRef(null);
+  const [form, setForm] = useState(EMPTY);
+  const [touched, setTouched] = useState({});
+  const [status, setStatus] = useState("idle");
+  const [copied, copy] = useCopy();
+
+  const errors = validate(form);
+  const shown = (field) => (touched[field] ? errors[field] : "");
+
+  const bind = (field) => ({
+    name: field,
+    value: form[field],
+    error: shown(field),
+    required: true,
+    onChange: (e) => setForm((f) => ({ ...f, [field]: e.target.value })),
+    onBlur: () => {
+      if (form[field]) setTouched((t) => ({ ...t, [field]: true }));
+    },
+  });
+
+  const onSubmit = async (e) => {
+    e.preventDefault();
+    /* Hidden field that only automated form fillers complete */
+    if (e.currentTarget.elements.company.value) return;
+
+    const invalid = Object.keys(errors).find((k) => errors[k]);
+    if (invalid) {
+      setTouched({ name: true, email: true, message: true });
+      formRef.current.elements[invalid].focus();
+      return;
+    }
+
+    if (!emailConfig.service || !emailConfig.template || !emailConfig.key) {
+      window.location.href = mailto(form);
+      return;
+    }
+
+    setStatus("sending");
+    try {
+      /* Loaded on demand: smaller first load, and the library reads browser
+         storage as soon as it is imported, which throws when storage is blocked */
+      const { default: emailjs } = await import("@emailjs/browser");
+      await emailjs.send(
+        emailConfig.service,
+        emailConfig.template,
+        {
+          from_name: form.name,
+          to_name: NAME,
+          from_email: form.email,
+          to_email: EMAIL,
+          message: form.message,
+        },
+        emailConfig.key,
+      );
+      setForm(EMPTY);
+      setTouched({});
+      setStatus("sent");
+    } catch (error) {
+      console.error(error);
+      setStatus("failed");
+    }
+  };
+
+  return (
+    <section id="contact" className="section contact">
+      <div className="shell contact-grid">
+        <div>
+          <Eyebrow index="06">Contact</Eyebrow>
+          <Title text="Let's build something solid." accent={["solid."]} className="display display-xl" />
+          <Reveal>
+            <p className="section-lead muted">
+              Open to <strong>Senior Full-Stack Engineer</strong> roles — scalable systems,
+              performance work, and production delivery.
+            </p>
+            <p className="status-pill"><span className="status-dot" />{AVAILABILITY} · Immediate joiner</p>
+
+            <div className="email-row">
+              <a className="email-link" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              <button type="button" className="icon-btn" onClick={() => copy(EMAIL)} aria-label="Copy email address">
+                {copied ? <CheckIcon /> : <CopyIcon />}
+              </button>
+              <span role="status" className="mono-label">{copied ? "Copied" : ""}</span>
+            </div>
+
+            <div className="contact-social">
+              <a className="btn btn-ghost btn-sm" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
+                <LinkedInIcon size={15} /> LinkedIn
+              </a>
+              <a className="btn btn-ghost btn-sm" href={GITHUB} target="_blank" rel="noopener noreferrer">
+                <GitHubIcon size={15} /> GitHub
+              </a>
+            </div>
+          </Reveal>
+        </div>
+
+        <Reveal delay={0.1}>
+          <Spot className="contact-card">
+            {status === "sent" ? (
+              <motion.div
+                className="sent"
+                role="status"
+                initial={{ opacity: 0, scale: 0.94 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5, ease: EASE }}
+              >
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <motion.circle cx="32" cy="32" r="29" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.7, ease: EASE }} />
+                  <motion.path d="M20 33l8 8 17-18" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.45, delay: 0.45, ease: EASE }} />
+                </svg>
+                <h3>Message sent</h3>
+                <p className="muted">Thanks for reaching out. I usually respond within 24 hours.</p>
+                <button type="button" className="btn btn-ghost btn-sm" onClick={() => setStatus("idle")}>
+                  Send another
+                </button>
+              </motion.div>
+            ) : (
+              <form ref={formRef} onSubmit={onSubmit} noValidate>
+                <Field label="Your name" autoComplete="name" {...bind("name")} />
+                <Field label="Email" type="email" autoComplete="email" {...bind("email")} />
+                <Field label="Tell me about the role or opportunity" multiline rows={5} {...bind("message")} />
+                <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" className="honeypot" />
+
+                {status === "failed" && (
+                  <p className="form-alert" role="alert">
+                    That didn't send.{" "}
+                    <a className="text-link" href={mailto(form)}>Send it from your email app instead</a>.
+                  </p>
+                )}
+
+                <Magnetic className="w-full" strength={0.08}>
+                  <button type="submit" className="btn btn-primary w-full" disabled={status === "sending"}>
+                    {status === "sending" ? "Sending…" : "Start a conversation"}
+                    {status === "sending" ? <MailIcon /> : <ArrowIcon />}
+                  </button>
+                </Magnetic>
+              </form>
+            )}
+          </Spot>
+        </Reveal>
+      </div>
+    </section>
+  );
+};
+
+export default Contact;
