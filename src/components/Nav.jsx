@@ -7,7 +7,6 @@ import { downloadResume } from "../utils/resumeDownload";
 import { scrollToId } from "./ui";
 import { DownloadIcon, MoonIcon, PauseIcon, PlayIcon, SearchIcon, SunIcon } from "./icons";
 
-/* Testimonials sit between Stack and Contact and belong to the Stack tab */
 const useActiveSection = () => {
   const [active, setActive] = useState("");
   useEffect(() => {

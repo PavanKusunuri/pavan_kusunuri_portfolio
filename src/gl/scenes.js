@@ -17,7 +17,6 @@ export const SCENES = [
   { id: "aviation", shape: 4, x: 0.48, y: 0, scale: 1.05, alpha: 0.95, narrow: 0.85, colors: sky },
   { id: "work", shape: 5, x: 0, y: -0.52, scale: 1.25, alpha: 0.34, narrow: 0.22, colors: amber },
   { id: "stack", shape: 6, x: 0.58, y: 0.25, scale: 1, alpha: 0.34, narrow: 0.2, colors: teal },
-  { id: "voices", shape: 6, x: -0.6, y: -0.1, scale: 1.3, alpha: 0.24, narrow: 0.16, colors: iris },
   { id: "contact", shape: 7, x: -0.42, y: -0.12, scale: 1.15, alpha: 0.6, narrow: 0.3, colors: ember },
 ];
 

@@ -112,7 +112,7 @@ const Contact = () => {
     <section id="contact" className="section contact">
       <div className="shell contact-grid">
         <div>
-          <Eyebrow index="06">Contact</Eyebrow>
+          <Eyebrow index="05">Contact</Eyebrow>
           <Title text="Let's build something solid." accent={["solid."]} className="display display-xl" />
           <Reveal>
             <p className="section-lead muted">

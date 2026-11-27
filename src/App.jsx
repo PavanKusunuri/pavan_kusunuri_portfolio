@@ -13,7 +13,6 @@ import Nav from "./components/Nav";
 import ParticleField from "./components/ParticleField";
 import RecruiterBrief from "./components/RecruiterBrief";
 import Stack from "./components/Stack";
-import Testimonials from "./components/Testimonials";
 import Work from "./components/Work";
 
 const Page = () => {
@@ -58,7 +57,6 @@ const Page = () => {
         <Work />
         <Marquee />
         <Stack />
-        <Testimonials />
         <Contact />
       </main>
       <Footer />

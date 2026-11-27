@@ -1241,40 +1241,6 @@ kbd,
   .stack-aside > .evidence { position: sticky; top: 100px; }
 }
 
-/* ─── Testimonials ───────────────────────────────────────────────────────── */
-
-.voices { display: grid; gap: 16px; margin-top: 56px; }
-.voice-wrap { height: 100%; }
-.voice {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  padding: 30px;
-}
-.voice-mark { height: 54px; font-family: var(--font-serif); font-size: 6rem; line-height: 1; color: var(--accent); }
-.voice blockquote { flex: 1; font-size: 16.5px; line-height: 1.65; }
-.voice figcaption { display: flex; align-items: center; gap: 13px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
-.voice-avatar {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: linear-gradient(140deg, var(--accent), var(--accent-2));
-  color: var(--on-accent);
-  font-size: 13px;
-  font-weight: 700;
-}
-.voice strong { display: block; font-size: 15px; font-weight: 600; }
-.voice small { display: block; font-size: 12.5px; color: var(--faint); }
-@media (min-width: 960px) {
-  .voices { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-bottom: 48px; }
-  .voice-wrap:nth-child(2) { transform-origin: center; }
-  .voice-wrap:nth-child(2) .voice { top: 24px; }
-  .voice-wrap:nth-child(3) .voice { top: 48px; }
-}
-
 /* ─── Contact ────────────────────────────────────────────────────────────── */
 
 .contact-grid { display: grid; gap: 48px; }
