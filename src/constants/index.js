@@ -218,6 +218,30 @@ export const projects = [
     uses: ["Next.js", "React.js"],
   },
   {
+    name: "ScaleLab",
+    description:
+      "Interview-prep platform for system design, machine coding, CS fundamentals, and behavioural rounds — every topic pairs a live simulator with a plain-English explanation, real code, and a quick quiz.",
+    tags: ["System Design", "Simulators", "Interview Prep"],
+    type: "Personal",
+    impact: "724+ interactive topics · 10 case studies · live demo",
+    visual: "layers",
+    hue: "#f59e0b",
+    live: "https://scalelab-chi.vercel.app/",
+    uses: [],
+  },
+  {
+    name: "AlgoLab",
+    description:
+      "Interactive algorithm visualizer — see algorithms think, step by step.",
+    tags: ["Algorithms", "Visualization"],
+    type: "Personal",
+    impact: "Step-by-step algorithm visualizations · live demo",
+    visual: "search",
+    hue: "#38bdf8",
+    live: "https://algolab-mu.vercel.app/",
+    uses: [],
+  },
+  {
     name: "Techinifinity",
     description:
       "IT consulting site with 10 service pages, MDX blog, dark/light mode, and a Zod-validated contact form powered by Resend.",
