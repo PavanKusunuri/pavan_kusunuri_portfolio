@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 
 import { AVAILABILITY, GITHUB, LINKEDIN } from "../constants";
 import { usePrefs } from "../context/prefs";
-import { downloadResume } from "../utils/resumeDownload";
+import { RESUME_FILENAME, RESUME_URL } from "../utils/resumeDownload";
 import { Magnetic, scrollToId, useLocalTime } from "./ui";
 import { ArrowIcon, BoltIcon, DownloadIcon, GitHubIcon, LinkedInIcon } from "./icons";
 
@@ -120,9 +120,9 @@ const Hero = ({ onOpenBrief }) => {
             </a>
           </Magnetic>
           <Magnetic>
-            <button type="button" className="btn btn-ghost" onClick={downloadResume}>
+            <a className="btn btn-ghost" href={RESUME_URL} download={RESUME_FILENAME}>
               <DownloadIcon /> Résumé
-            </button>
+            </a>
           </Magnetic>
           <Magnetic>
             <button type="button" className="btn btn-ghost" onClick={onOpenBrief}>

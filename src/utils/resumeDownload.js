@@ -1,11 +1,15 @@
 /**
- * Triggers download of the resume from /public/Pavan_Kusunuri_Resume.pdf
+ * The resume lives at /public/Pavan_Kusunuri_Resume.pdf.
+ * Buttons should be real <a href download> links. downloadResume() is only
+ * for places that need a function, such as the command palette.
  */
+export const RESUME_URL = "/Pavan_Kusunuri_Resume.pdf";
+export const RESUME_FILENAME = "Pavan_Kusunuri_Resume.pdf";
+
 export const downloadResume = () => {
-  const resumeUrl = "/Pavan_Kusunuri_Resume.pdf";
   const link = document.createElement("a");
-  link.href = resumeUrl;
-  link.download = "Pavan_Kusunuri_Resume_6YOE_Fullstack.pdf";
+  link.href = RESUME_URL;
+  link.download = RESUME_FILENAME;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

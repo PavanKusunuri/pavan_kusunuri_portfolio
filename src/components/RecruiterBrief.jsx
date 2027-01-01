@@ -10,7 +10,7 @@ import {
   projects,
   ROLE,
 } from "../constants";
-import { downloadResume } from "../utils/resumeDownload";
+import { RESUME_FILENAME, RESUME_URL } from "../utils/resumeDownload";
 import { Dialog, useCopy } from "./ui";
 import { CheckIcon, CloseIcon, CopyIcon, DownloadIcon, MailIcon } from "./icons";
 
@@ -91,9 +91,9 @@ const RecruiterBrief = ({ open, onClose }) => {
         </section>
 
         <div className="brief-actions">
-          <button type="button" className="btn btn-primary" onClick={downloadResume}>
+          <a className="btn btn-primary" href={RESUME_URL} download={RESUME_FILENAME}>
             <DownloadIcon /> Download résumé
-          </button>
+          </a>
           <a className="btn btn-ghost" href={`mailto:${EMAIL}`}>
             <MailIcon /> Email
           </a>

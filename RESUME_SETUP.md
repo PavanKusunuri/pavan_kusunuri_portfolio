@@ -10,7 +10,7 @@ public/Pavan_Kusunuri_Resume.pdf
 
 1. Replace `public/Pavan_Kusunuri_Resume.pdf` with your latest PDF
 2. Keep the filename exactly `Pavan_Kusunuri_Resume.pdf` (the site links to that path)
-3. Downloaded filename for users: `Pavan_Kusunuri_Resume_6YOE_Fullstack.pdf`
+3. Downloaded filename for users: `Pavan_Kusunuri_Resume.pdf` (set in `src/utils/resumeDownload.js`)
 
 ## Verify
 

@@ -3,7 +3,7 @@ import { motion, useScroll, useSpring } from "framer-motion";
 
 import { navLinks, NAME } from "../constants";
 import { usePrefs } from "../context/prefs";
-import { downloadResume } from "../utils/resumeDownload";
+import { RESUME_FILENAME, RESUME_URL } from "../utils/resumeDownload";
 import { scrollToId } from "./ui";
 import { DownloadIcon, MoonIcon, PauseIcon, PlayIcon, SearchIcon, SunIcon } from "./icons";
 
@@ -115,10 +115,10 @@ const Nav = ({ onOpenPalette }) => {
           >
             {theme === "dark" ? <SunIcon /> : <MoonIcon />}
           </button>
-          <button type="button" className="btn btn-primary btn-sm resume-btn" onClick={downloadResume}>
+          <a className="btn btn-primary btn-sm resume-btn" href={RESUME_URL} download={RESUME_FILENAME}>
             <DownloadIcon size={15} />
             Résumé
-          </button>
+          </a>
         </div>
       </header>
 
