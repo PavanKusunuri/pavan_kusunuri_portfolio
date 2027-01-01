@@ -15,6 +15,7 @@ export const LINKEDIN = "https://www.linkedin.com/in/pavan-kusunuri-a6ab67133";
 export const GITHUB = "https://github.com/PavanKusunuri";
 export const EMAIL = "pavantejakusunuri@gmail.com";
 export const AVAILABILITY = "Open to full-time roles";
+export const NOTICE = "Currently at ValueLabs · 2-month notice period";
 
 export const EDUCATION = {
   degree: "B.Tech",

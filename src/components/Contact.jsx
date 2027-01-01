@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 
-import { AVAILABILITY, EMAIL, GITHUB, LINKEDIN, NAME } from "../constants";
+import { EMAIL, GITHUB, LINKEDIN, NAME, NOTICE } from "../constants";
 import { EASE, Eyebrow, Magnetic, Reveal, Spot, Title, useCopy } from "./ui";
 import { ArrowIcon, CheckIcon, CopyIcon, GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
 
@@ -119,7 +119,7 @@ const Contact = () => {
               Open to <strong>Senior Full-Stack Engineer</strong> roles — scalable systems,
               performance work, and production delivery.
             </p>
-            <p className="status-pill"><span className="status-dot" />{AVAILABILITY} · Immediate joiner</p>
+            <p className="status-pill"><span className="status-dot" />{NOTICE}</p>
 
             <div className="email-row">
               <a className="email-link" href={`mailto:${EMAIL}`}>{EMAIL}</a>
