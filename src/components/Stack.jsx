@@ -48,15 +48,17 @@ const Stack = () => {
                           aria-controls="stack-evidence"
                           onClick={() => setSelected(name)}
                         >
-                          <img
-                            src={item.icon}
-                            alt=""
-                            loading="lazy"
-                            className={item.tone}
-                            onError={(e) => {
-                              e.currentTarget.style.visibility = "hidden";
-                            }}
-                          />
+                          {item.icon && (
+                            <img
+                              src={item.icon}
+                              alt=""
+                              loading="lazy"
+                              className={item.tone}
+                              onError={(e) => {
+                                e.currentTarget.style.visibility = "hidden";
+                              }}
+                            />
+                          )}
                           {name}
                         </button>
                       </li>
@@ -77,7 +79,7 @@ const Stack = () => {
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.25, ease: EASE }}
                 >
-                  <img src={tech.icon} alt="" className={`evidence-icon ${tech.tone ?? ""}`} />
+                  {tech.icon && <img src={tech.icon} alt="" className={`evidence-icon ${tech.tone ?? ""}`} />}
                   <h3>{selected}</h3>
                   {evidence.length > 0 ? (
                     <>

@@ -14,7 +14,7 @@ import { RESUME_FILENAME, RESUME_URL } from "../utils/resumeDownload";
 import { Dialog, useCopy } from "./ui";
 import { CheckIcon, CloseIcon, CopyIcon, DownloadIcon, MailIcon } from "./icons";
 
-const CORE = ["React", "Next.js", "TypeScript", "Node.js", "Python / Django", "REST APIs", "AWS Lambda", "PostgreSQL", "MongoDB"];
+const CORE = ["React", "Next.js", "TypeScript", "Node.js", "Python / Django", "Ruby on Rails", "REST APIs", "AWS Lambda", "PostgreSQL", "MongoDB"];
 
 const roles = chapters.flatMap((c) => c.roles.map((r) => ({ ...r, industry: c.industry })));
 

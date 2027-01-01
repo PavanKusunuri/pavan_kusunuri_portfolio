@@ -47,8 +47,8 @@ const Row = ({ words, direction }) => {
 /* Decorative: the same names are listed accessibly in the stack explorer */
 const Marquee = () => (
   <div className="marquee" aria-hidden="true">
-    <Row direction={-1} words={["React", "Next.js", "TypeScript", "Node.js", "Python", "Django"]} />
-    <Row direction={1} words={["REST APIs", "AWS Lambda", "PostgreSQL", "MongoDB", "RBAC", "CI/CD"]} />
+    <Row direction={-1} words={["React", "Next.js", "TypeScript", "Node.js", "Python", "Django", "FastAPI", "Ruby on Rails"]} />
+    <Row direction={1} words={["REST APIs", "GraphQL", "AWS Lambda", "DynamoDB", "PostgreSQL", "MongoDB", "New Relic", "Docker", "RBAC", "CI/CD"]} />
   </div>
 );
 
