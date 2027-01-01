@@ -7,6 +7,7 @@ import {
   LINKEDIN,
   LOCATION,
   NAME,
+  NOTICE,
   projects,
   ROLE,
 } from "../constants";
@@ -21,6 +22,7 @@ const roles = chapters.flatMap((c) => c.roles.map((r) => ({ ...r, industry: c.in
 const summaryText = [
   `${NAME} — ${ROLE} (7+ years), ${LOCATION}`,
   `${AVAILABILITY}`,
+  NOTICE,
   `Core: ${CORE.join(", ")}`,
   "",
   ...roles.map((r) => `${r.title}, ${r.company} (${r.industry}) · ${r.date}`),
@@ -49,6 +51,7 @@ const RecruiterBrief = ({ open, onClose }) => {
         </div>
 
         <p className="status-pill"><span className="status-dot" />{AVAILABILITY}</p>
+        <p className="muted">{NOTICE}</p>
 
         <section>
           <h3>Experience</h3>
